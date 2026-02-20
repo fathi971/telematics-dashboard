@@ -1,0 +1,225 @@
+:root {
+    /* Premium Corporate Dark Mode Palette */
+    --bg-main: #121212;
+    --bg-glass: rgba(30, 30, 30, 0.6);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0A0A0;
+
+    /* Accents */
+    --accent-cobalt: #0052FF;
+    --accent-glow: rgba(0, 82, 255, 0.3);
+    --danger-red: #FF3B30;
+    --success-green: #34C759;
+
+    --font-main: 'Inter', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Glassmorphism Utility */
+.glass {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    margin: 1rem 2rem;
+    border-radius: 12px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: var(--accent-cobalt);
+}
+
+.nav-status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--success-green);
+    box-shadow: 0 0 10px var(--success-green);
+}
+
+.time-display {
+    font-family: monospace;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 0.3rem 0.8rem;
+    border-radius: 6px;
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    flex: 1;
+}
+
+/* Map / Hero Panel */
+.hero-panel {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge.accent {
+    background: rgba(0, 82, 255, 0.15);
+    color: var(--accent-cobalt);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid var(--accent-cobalt);
+}
+
+.map-container {
+    height: 300px;
+    background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-glass);
+    position: relative;
+}
+
+.map-overlay {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.coords {
+    font-family: monospace;
+    margin-top: 0.5rem;
+    color: var(--accent-cobalt);
+}
+
+/* Telemetry Grid */
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.data-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.data-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--accent-glow);
+    border-color: var(--accent-cobalt);
+}
+
+.data-card h3 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.data-value {
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.data-value.highlight {
+    color: var(--accent-cobalt);
+}
+
+.data-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Control Panel */
+.control-panel {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.control-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1.5rem;
+    border-radius: 12px;
+}
+
+.status-safe {
+    color: var(--success-green);
+}
+
+.status-danger {
+    color: var(--danger-red);
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-danger {
+    background-color: transparent;
+    border: 1px solid var(--danger-red);
+    color: var(--danger-red);
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-red);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 59, 48, 0.4);
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TelematicsX | Enterprise Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar glass">
+        <div class="logo">Telematics<span>X</span></div>
+        <div class="nav-status">
+            <span class="status-indicator online"></span> System Online
+            <div id="utc-time" class="time-display">--:--:-- UTC</div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="hero-panel glass">
+            <div class="panel-header">
+                <h2>Live Fleet Tracking</h2>
+                <span class="badge accent">Active Route</span>
+            </div>
+            <div class="map-container" id="map-view">
+                <div class="map-overlay">
+                    <p>Map visualization loading...</p>
+                    <p class="coords">Lat: <span id="lat-val">--</span> | Lng: <span id="lng-val">--</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="telemetry-grid">
+
+            <div class="data-card glass">
+                <h3>Analog Voltage</h3>
+                <div class="data-value highlight" id="voltage-val">0.00 V</div>
+                <p class="data-label">Range: 0V - 5V</p>
+            </div>
+
+            <div class="data-card glass">
+                <h3>Current Speed</h3>
+                <div class="data-value" id="speed-val">0 km/h</div>
+                <p class="data-label">GPS Calculation</p>
+            </div>
+
+            <div class="data-card glass">
+                <h3>Ignition (DI)</h3>
+                <div class="data-value" id="ignition-val">OFF</div>
+                <div class="status-bar">
+                    <div class="fill" id="ign-fill"></div>
+                </div>
+            </div>
+
+            <div class="data-card glass">
+                <h3>Network Signal</h3>
+                <div class="data-value" id="signal-val">-- dBm</div>
+                <p class="data-label">Operator: <span id="operator-val">Unknown</span></p>
+            </div>
+
+        </section>
+
+        <section class="control-panel glass">
+            <div class="panel-header">
+                <h2>Command Center</h2>
+            </div>
+            <div class="control-action">
+                <div class="control-info">
+                    <h3>Vehicle Immobilizer (DO)</h3>
+                    <p>Current Status: <strong id="immob-status" class="status-safe">Deactivated (Normal)</strong></p>
+                </div>
+                <button id="immob-btn" class="btn btn-danger">Activate Immobilizer</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
